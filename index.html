@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Fleet Resource Optimizer</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <h1 class="app-title">AI Fleet Resource Optimizer</h1>
+            <div class="status-indicator">
+                <span class="status-dot" id="statusDot"></span>
+                <span class="status-text" id="statusText">Initializing...</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Controls Sidebar -->
+        <aside class="controls-sidebar">
+            <div class="controls-section">
+                <h3>Simulation Controls</h3>
+                
+                <div class="control-group">
+                    <label class="form-label">Number of Vehicles</label>
+                    <input type="range" id="vehicleCount" min="10" max="100" value="50" class="slider">
+                    <span class="slider-value" id="vehicleCountValue">50</span>
+                </div>
+
+                <div class="control-group">
+                    <label class="form-label">Simulation Speed</label>
+                    <input type="range" id="simulationSpeed" min="0.5" max="5" step="0.5" value="1" class="slider">
+                    <span class="slider-value" id="simulationSpeedValue">1.0x</span>
+                </div>
+
+                <div class="control-buttons">
+                    <button class="btn btn--primary" id="playPauseBtn">▶️ Play</button>
+                    <button class="btn btn--secondary" id="restartBtn">🔄 Restart</button>
+                    <button class="btn btn--outline" id="stopBtn">⏹️ Stop</button>
+                </div>
+            </div>
+
+            <div class="controls-section">
+                <h3>Configuration</h3>
+                <div class="control-group">
+                    <label>
+                        <input type="checkbox" id="weatherToggle" checked>
+                        Weather Impact
+                    </label>
+                </div>
+                <div class="control-group">
+                    <label>
+                        <input type="checkbox" id="trafficToggle" checked>
+                        Traffic Consideration
+                    </label>
+                </div>
+                <div class="control-group">
+                    <label>
+                        <input type="checkbox" id="demandToggle" checked>
+                        Demand-based Allocation
+                    </label>
+                </div>
+                <div class="control-group">
+                    <label>
+                        <input type="checkbox" id="realtimeToggle" checked>
+                        Real-time Updates
+                    </label>
+                </div>
+            </div>
+            
+            <div class="controls-section">
+                <h3>Algorithm Settings</h3>
+                <div class="control-group">
+                    <label class="form-label">Optimization Method</label>
+                    <select id="optimizationMethod">
+                        <option value="greedy">Greedy</option>
+                        <option value="reinforcement">Reinforcement Learning</option>
+                        <option value="dynamic">Dynamic Programming</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label class="form-label">Update Frequency (s)</label>
+                    <input type="range" id="updateFrequency" min="5" max="60" step="1" value="10" class="slider">
+                    <span class="slider-value" id="updateFrequencyValue">10</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Map Content -->
+        <main class="content-area">
+            <section class="map-section">
+                <div id="fleetMap"></div>
+                <div id="mapLegend" class="map-legend"></div>
+            </section>
+            <section class="log-section">
+                <h4>AI Agent Log</h4>
+                <div class="log-box" id="logBox"></div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Metrics Dashboard -->
+    <footer class="footer">
+        <div class="metrics-dashboard">
+            <div class="kpi-card">
+                <span class="kpi-label">Fleet Utilization</span>
+                <span class="kpi-value" id="fleetUtilizationKPI">0%</span>
+            </div>
+            <div class="kpi-card">
+                <span class="kpi-label">Avg. Response Time</span>
+                <span class="kpi-value" id="responseTimeKPI">0 min</span>
+            </div>
+            <div class="kpi-card">
+                <span class="kpi-label">Cost per Mile</span>
+                <span class="kpi-value" id="costPerMileKPI">$0</span>
+            </div>
+            <div class="kpi-card">
+                <span class="kpi-label">On-time Rate</span>
+                <span class="kpi-value" id="onTimeRateKPI">0%</span>
+            </div>
+            <div class="kpi-card">
+                <span class="kpi-label">Fuel Efficiency</span>
+                <span class="kpi-value" id="fuelEfficiencyKPI">0 MPG</span>
+            </div>
+            <div class="kpi-card">
+                <span class="kpi-label">Vehicle Downtime</span>
+                <span class="kpi-value" id="vehicleDowntimeKPI">0 h</span>
+            </div>
+            <div class="kpi-card">
+                <span class="kpi-label">Customer Satisfaction</span>
+                <span class="kpi-value" id="customerSatisfactionKPI">0/5</span>
+            </div>
+            <div class="kpi-card">
+                <span class="kpi-label">Distance</span>
+                <span class="kpi-value" id="totalDistanceKPI">0 mi</span>
+            </div>
+            <div class="kpi-card">
+                <span class="kpi-label">CO2 Emissions</span>
+                <span class="kpi-value" id="co2EmissionsKPI">0 kg</span>
+            </div>
+            <div class="kpi-card">
+                <span class="kpi-label">Maint. Alerts</span>
+                <span class="kpi-value" id="maintenanceAlertsKPI">0</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
